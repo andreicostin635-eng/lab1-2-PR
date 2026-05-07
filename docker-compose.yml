@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  animals:
+    build: .
+    # Команда для запуска сервиса animals
+    command: node animals/index.js
+    ports:
+      - "3000:3000"
+    # Подключаем к общей сети, чтобы сервисы видели друг друга
+    networks:
+      - lab-network
+
+  vets:
+    build: .
+    # Команда для запуска сервиса vets
+    command: node vets/index.js
+    ports:
+      - "3001:3001"
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
